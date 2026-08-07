@@ -1,0 +1,99 @@
+import Salas.*
+import Cine.*
+import LaBoleteria.*
+import TiposEntradas.*
+
+describe "Test 1 del recuperatorio del parcial 1" {
+  test "Recaudacion de una sala" {
+    assert.equals(salaComun.recaudacion(),240000)
+  }
+
+  test "Recaudacion total del cine"{
+    assert.equals(cine.recaudacionTotalCine(), 1940000)
+  }
+
+  test "Sala que más recaudó"{
+    assert.equals(cine.salaConMayorRecaudacion(), sala3D)
+  }
+
+  test "Salas con alta ocupacion"{
+    assert.equals(cine.salasCasiLlenas(), [])
+  }
+
+  test "Salas llenas"{
+    assert.that(cine.haySalaCompleta())
+  }
+
+  test "Modificacion del precio de una entrada"{
+    cine.aumentarPrecioEntrada(salaComun)
+    assert.equals(salaComun.precioEntrada(), 12000)
+  }
+
+}
+
+describe "Test 2 del recuperatorio del parcial 1" {
+  method initialize(){
+    cine.aumentarPrecioEntrada(salaComun)
+    cine.aumentarPrecioEntrada(salaPremium)
+    cine.aumentarPrecioEntrada(sala3D)
+  }
+
+  test "precio de entrada sala comun"{
+    assert.equals(salaComun.precioEntrada(), 12000)
+  }
+
+  test "precio de entrada sala premium"{
+    assert.equals(salaPremium.precioEntrada(), 15000)
+  }
+
+  test "precio de entrada sala 3d"{
+    assert.equals(sala3D.precioEntrada(), 22500)
+  }
+}
+
+
+
+describe "Test 1 del recuperatorio del parcial 2" {
+  const general1= new General()
+  const general2= new General()
+  const general3= new General()
+  const vip1= new VIP()
+  const vip2= new VIP()
+  const tresd1= new TresD()
+  const boleteria1= new Boleteria()
+ 
+  method initialize(){
+    boleteria1.venderEntrada(general1)
+    boleteria1.venderEntrada(general2)
+    boleteria1.venderEntrada(general3)
+    boleteria1.venderEntrada(vip1)
+    boleteria1.venderEntrada(vip2)
+    boleteria1.venderEntrada(tresd1)
+  }
+ 
+  test "Precio base de entrada" {
+    assert.equals(vip1.precioBase(), 8000)
+  }
+
+  test "Precio de venta de entrada"{
+    assert.equals(vip1.precioVenta(), 10000)
+  }
+
+  test "Obtencion de las entradas vendidas"{
+    assert.equals(boleteria1.entradasVendidas(),[general1,general2,general3,vip1,vip2,tresd1])
+  }
+
+  test "Obtencion del importe total"{
+    assert.equals(boleteria1.importeTotalVendido(), 59000)
+  }
+
+  test "cantidad de entrada vip vendidas"{
+    assert.equals(boleteria1.cantidadEntradasVipVendidas(), 2)
+  }
+
+  test "entradas vip vendidas"{
+    assert.equals(boleteria1.entradasVipVendidas(), [vip1,vip2])
+  }
+
+
+}
